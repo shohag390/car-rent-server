@@ -39,7 +39,6 @@ async function run() {
             res.send(result)
         })
 
-
         // get request
         app.get('/cars', async (req, res) => {
             const email = req.query.email;
@@ -75,6 +74,17 @@ async function run() {
             const result = await carCollection.updateOne(filter, updateDoc);
             res.send(result);
         });
+
+        // Delete Car API
+        app.delete('/cars/:id', async (req, res) => {
+            const id = req.params.id;
+            const query = { _id: new ObjectId(id) };
+
+            const result = await carCollection.deleteOne(query);
+            res.send(result);
+        });
+
+
 
         // Car Booking Related Apis
         app.post('/car-booking', async (req, res) => {
