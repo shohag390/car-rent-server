@@ -123,12 +123,9 @@ async function run() {
         // Route: DELETE /bookings/:id
         app.delete("/bookings/:id", async (req, res) => {
             const id = req.params.id;
-            try {
-                const result = await bookingCollection.deleteOne({ _id: new ObjectId(id) });
-                res.send(result);
-            } catch (err) {
-                res.status(500).send({ error: "Failed to delete booking" });
-            }
+            const result = await bookCollection.deleteOne({ _id: new ObjectId(id) });
+            res.send(result);
+
         });
 
 
