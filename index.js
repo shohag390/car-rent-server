@@ -104,7 +104,6 @@ async function run() {
             const query = { applicant: email };
             const result = await bookCollection.find(query).toArray();
 
-            // Fetch all cars in parallel
             const enrichedResult = await Promise.all(result.map(async (application) => {
                 const carId = application.carId;
                 const car = await carCollection.findOne({ _id: new ObjectId(carId) });
@@ -119,6 +118,17 @@ async function run() {
             }));
 
             res.send(enrichedResult);
+        });
+
+        // Route: DELETE /bookings/:id
+        app.delete("/bookings/:id", async (req, res) => {
+            const id = req.params.id;
+            try {
+                const result = await bookingCollection.deleteOne({ _id: new ObjectId(id) });
+                res.send(result);
+            } catch (err) {
+                res.status(500).send({ error: "Failed to delete booking" });
+            }
         });
 
 
