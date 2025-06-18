@@ -61,6 +61,20 @@ async function run() {
             res.send(result);
         })
 
+        // Car Data Update
+        app.patch('/cars/:id', async (req, res) => {
+            const id = req.params.id;
+            const updatedCar = req.body;
+
+            const filter = { _id: new ObjectId(id) };
+            const updateDoc = {
+                $set: {
+                    ...updatedCar
+                }
+            };
+            const result = await carCollection.updateOne(filter, updateDoc);
+            res.send(result);
+        });
 
         // Car Booking Related Apis
         app.post('/car-booking', async (req, res) => {
@@ -96,28 +110,6 @@ async function run() {
 
             res.send(enrichedResult);
         });
-
-        // car booking count 
-        app.get('/car-booking-count/car/:car_id', async (req, res) => {
-            const car_id = req.params.car_id;
-            const query = { carId: car_id }
-            const result = await bookCollection.find(query).toArray();
-            res.send(result)
-        })
-
-
-        app.patch('/update-status/:id', async (req, res) => {
-            const id = req.params.id;
-            const filter = { _id: new ObjectId(id) }
-
-            const updateDoc = {
-                $set: {
-                    status: req.body.status
-                }
-            }
-            const result = await bookCollection.updateOne(filter, updateDoc)
-            res.send(result)
-        })
 
 
         // await client.db("admin").command({ ping: 1 });
